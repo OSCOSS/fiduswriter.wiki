@@ -1,5 +1,77 @@
 # Advanced Configuration
 
+## Starting fiduswriter at boot
+As fiduswriter runs in a python instance, the instance needs to be activated before starting the server. This can be done with a boot script.  Some methods of accomplishing this on different operating systems are shown below:
+
+### Debian 
+[Startup scripts in Debian](https://wiki.debian.org/LSBInitScripts) are stored in /etc/init.d/ (at least until the change systemd in the next version of Debian).  To create a fiduswriter startup script, the following can be done, but it's a bit of a kludge.  Really we should be using a python startup daemon,
+* see [more info here](http://stackoverflow.com/questions/7807315/daemonizing-a-python-script-in-debian-using-virtualenv)
+* and [here](http://code.activestate.com/recipes/278731-creating-a-daemon-the-python-way/)
+
+(as root) make a new file called /etc/init.d/fiduswriter:
+
+```
+#! /bin/sh
+### BEGIN INIT INFO
+# Provides:          fiduswriter
+# Required-Start:    $remote_fs
+# Required-Stop:     $remote_fs
+# Default-Start:     2 3 4 5
+# Default-Stop:      0 1 6
+# Short-Description: fiduswriter boot
+# Description:       Fidus Writer is an online collaborative editor for academics with a web front end
+### END INIT INFO
+
+# Author: Johannes Wilm
+#
+# PATH should only include /usr/* if it runs after the mountnfs.sh script
+PATH=/sbin:/usr/sbin:/bin:/usr/bin
+DESC="Fidus Writer"
+NAME=fiduswriter
+HOME=/var/www/fiduswriter
+
+# Do NOT "set -e"
+
+# Load the VERBOSE setting and other rcS variables
+. /lib/init/vars.sh
+
+# Define LSB log_* functions.
+# Depend on lsb-base (>= 3.2-14) to ensure that this file is present
+# and status_of_proc is working.
+. /lib/lsb/init-functions
+
+#
+# Function that starts the daemon/service
+#
+do_start()
+{
+        # Return
+        #   0 if daemon has been started
+        #   1 if daemon was already running
+        #   2 if daemon could not be started
+        source $HOME/fiduswriter-venv/bin/activate
+        python $HOME/manage.py runserver &
+}
+
+#
+# Function that stops the daemon/service
+#
+do_stop()
+{
+        # should have some error codes here if already stopped
+        #   0 if has been stopped
+        #   1 if was already stopped
+        #   2 if could not be stopped
+        #   other if a failure occurred
+        
+        # ??? how exactly does one stop fidusriter if
+        # not run from interactive shell
+}
+
+
+```
+
+
 ## Running behind a proxy
 Running fiduswriter locally is good for testing but for deployment it's often desirable to put a service behind a proxy.  There are various ways of doing this but the aim is similar, to turn the link:
 `http://localhost:8000`
