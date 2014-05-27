@@ -10,7 +10,7 @@ You'll notice that in this example, the `http` has changed to `https`, giving an
 ### Apache2
 To run a proxy, we use the `Proxypass` and `ProxypassReverse` Syntax in Apache2.
 Let's say that fiduswriter is running on `http://localhost:8000`.
-To proxy, we would use the following virtualhost settings in Apache2 (example for SSL encryption given):
+To proxy, we would use the following virtualhost settings in Apache2 (example for SSL encryption given, if you only want http protocol then replace `*:443` with `*:80` and leave out the SSL config variables):
 
 ```
 <VirtualHost *:443>
