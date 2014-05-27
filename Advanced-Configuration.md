@@ -28,7 +28,24 @@ To proxy, we would use the following virtualhost settings in Apache2 (example fo
 </VirtualHost>
 ```
 
+Now your site will be accessible from `https://fiduswriter.mydomain.com`, assuming that you have configured your firewall and DNS correctly.  You will probably need an SSL certificate (StartSSL has them for free) so that your users are not bugged by browser warnings.
 
+It should also be possible to proxy fiduswriter as a subdirectory, rather than a subdomain.  In this case you'd use something like this (not fully working, image links broken with following config).
+
+```
+<VirtualHost *:443>
+    ServerName mydomain.com
+
+    ... # SSL stuff
+
+    # Fiduswriter
+    ProxyPass /fiduswriter/ http://localhost:8000/
+    ProxyPassReverse /fiduswriter/ http://localhost:8000/
+    RedirectMatch permanent ^/fiduswriter$ /fiduswriter/
+    RewriteRule ^/fiduswriter/(images|javascripts|stylesheets)(.*) /fiduswriter/$1$2
+
+</Virtualhost>
+```
 
 
 
