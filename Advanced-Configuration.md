@@ -8,7 +8,7 @@ As fiduswriter runs in a python instance, the instance needs to be activated bef
 * see [more info here](http://stackoverflow.com/questions/7807315/daemonizing-a-python-script-in-debian-using-virtualenv)
 * and [here](http://code.activestate.com/recipes/278731-creating-a-daemon-the-python-way/)
 
-(as root) make a new file called /etc/init.d/fiduswriter:
+1. (as root) make a new file called /etc/init.d/fiduswriter:
 
 ```
 #! /bin/sh
@@ -24,53 +24,35 @@ As fiduswriter runs in a python instance, the instance needs to be activated bef
 
 # Author: Johannes Wilm
 #
-# PATH should only include /usr/* if it runs after the mountnfs.sh script
+
+# PATH
 PATH=/sbin:/usr/sbin:/bin:/usr/bin
 DESC="Fidus Writer"
 NAME=fiduswriter
 HOME=/var/www/fiduswriter
 
-# Do NOT "set -e"
-
-# Load the VERBOSE setting and other rcS variables
-. /lib/init/vars.sh
-
-# Define LSB log_* functions.
-# Depend on lsb-base (>= 3.2-14) to ensure that this file is present
-# and status_of_proc is working.
-. /lib/lsb/init-functions
-
 #
-# Function that starts the daemon/service
-#
-do_start()
-{
-        # Return
-        #   0 if daemon has been started
-        #   1 if daemon was already running
-        #   2 if daemon could not be started
+case "$1" in
+# Start
+  start)
         source $HOME/fiduswriter-venv/bin/activate
         python $HOME/manage.py runserver &
-}
+    ;;
+# Stop
+  stop)
+        # how do we stop fiduswriter?
+    ;;
+  *)
+    echo "Usage: /etc/init.d/blah {start|stop}"
+    exit 1
+    ;;
+esac
 
-#
-# Function that stops the daemon/service
-#
-do_stop()
-{
-        # should have some error codes here if already stopped
-        #   0 if has been stopped
-        #   1 if was already stopped
-        #   2 if could not be stopped
-        #   other if a failure occurred
-        
-        # ??? how exactly does one stop fidusriter if
-        # not run from interactive shell
-}
-
+exit 0
 
 ```
-
+2. chmod 755 fiduswriter
+3. update-rc.d fiduswriter defaults
 
 ## Running behind a proxy
 Running fiduswriter locally is good for testing but for deployment it's often desirable to put a service behind a proxy.  There are various ways of doing this but the aim is similar, to turn the link:
