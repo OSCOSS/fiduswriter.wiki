@@ -4,7 +4,7 @@
 As fiduswriter runs in a python instance, the instance needs to be activated before starting the server. This can be done with a boot script.  Some methods of accomplishing this on different operating systems are shown below:
 
 ### Debian 
-[Startup scripts in Debian](https://wiki.debian.org/LSBInitScripts) are stored in /etc/init.d/ (at least until the change systemd in the next version of Debian).  To create a fiduswriter startup script, the following can be done, but it's a bit of a kludge (**and is currently broken**).  Really we should be using a python startup daemon,
+[Startup scripts in Debian](https://wiki.debian.org/LSBInitScripts) are stored in /etc/init.d/ (at least until the change systemd in the next version of Debian).  To create a fiduswriter startup script, the following [minimal script](http://www.debian-administration.org/article/28/Making_scripts_run_at_boot_time_with_Debian) can be created, but it's a bit of a kludge (**and is currently broken**).  Really we should be using a python startup daemon,
 * see [more info here](http://stackoverflow.com/questions/7807315/daemonizing-a-python-script-in-debian-using-virtualenv)
 * and [here](http://code.activestate.com/recipes/278731-creating-a-daemon-the-python-way/)
 
