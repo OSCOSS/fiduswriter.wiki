@@ -1,5 +1,9 @@
 GESIS Cologne is located here http://www.gesis.org/en/institute/address-journey/location-cologne/
-Participants: add your name here: Philipp Mayr, Christoph Lange, Sören Auer
+Participants: add your name and availability here:
+* Philipp Mayr (12:10–16:00)
+* Christoph Lange (12:10–16:00)
+* Sören Auer (???–16:00)
+* …
 
 # Agenda
 * 12:10 Arrival to GESIS, social lunch (from Bonn e.g. take the train arriving 12:01)
