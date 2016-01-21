@@ -3,6 +3,7 @@ Participants: add your name and availability here:
 * Philipp Mayr (12:10–16:00)
 * Christoph Lange (12:10–16:00)
 * Sören Auer (???–16:00)
+* Sahar Vahdati (12:10-???)
 * Mana Azamat (12:10–16:00)
 * Behnam Ghavimi (12:10-14:30)
 
