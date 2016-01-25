@@ -1,4 +1,4 @@
-GESIS Cologne is located here http://www.gesis.org/en/institute/address-journey/location-cologne/
+GESIS Cologne is located here http://www.gesis.org/en/institute/address-journey/location-cologne/, Room A212
 Participants: add your name and availability here:
 * Philipp Mayr (12:10–16:00)
 * Christoph Lange (12:10–16:00)
