@@ -6,6 +6,7 @@ Participants: add your name and availability here:
 * Sahar Vahdati (12:10-???)
 * Mana Azamat (12:10–16:00)
 * Behnam Ghavimi (12:10-14:30)
+* Mohammad Hassan Khodashahi (???)
 
 # Agenda
 * 12:10 Arrival to GESIS, social lunch (from Bonn e.g. take the train arriving 12:01)
