@@ -5,8 +5,8 @@ Welcome to the fiduswriter wiki!
 
 [[Installation]]
 
-#TODO: add information about compilation
-#TODO: add info about making translation messages
+%TODO: add information about compilation
+%TODO: add info about making translation messages
 [[Configuration]]
 
 [[Usage]]
