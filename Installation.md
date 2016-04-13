@@ -106,6 +106,10 @@ Run the below command from inside fiduswriter directory
 ```shell
 pip install -r requirements.txt
 ```
+Install python library for connecting with postgres database
+```shell
+pip install psycopg2==2.6.1
+```
 Initialize the fiduswriter site and create a super user by typing
 ```shell
 python manage.py init
