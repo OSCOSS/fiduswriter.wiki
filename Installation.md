@@ -125,4 +125,4 @@ python manage.py runserver
 ```
 Now you can see the fidus writer page by navigating to http://localhost:8000 . You should be able to signup and you will get email from the settings you did previous steps.
 
-If you are setting up your machine for production use, you should use WSGI web server and a reverse proxy like Nginx. For one of the possible scenario, look at Advance configuration page on this wiki.
+If you are setting up your machine for production use, you should use WSGI web server and a reverse proxy like Nginx. For one of the possible scenarios, look at Advance configuration page on this wiki.
