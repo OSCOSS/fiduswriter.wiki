@@ -4,7 +4,7 @@ For Ubuntu 14.04 LTS
 ```shell
 sudo apt-get update && sudo apt-get upgrade
 ```
-### Installing and configuring postgresql
+#### Installing and configuring postgresql
 ```shell
 sudo apt-get install python-dev libpq-dev postgresql
 ```
@@ -44,7 +44,7 @@ You can quit from the database by writing
 ```shell
 \q
 ```
-### Creating python virtual machine.
+#### Creating python virtual machine.
 Creating python virtual machine (assuming you have fresh VM and don't have pip and virtual environment):
 ```shell
 wget https://bootstrap.pypa.io/get-pip.py
@@ -58,10 +58,11 @@ sudo pip install -U virtualenv
 ```shell
 virtualenv ~/venv
 ```
+The next command, activating virtual environment, should be run every time you start your linux terminal for working on python code as this will allow to use python that is installed in this virtual environment.
 ```shell
 source ~/venv/bin/activate
 ```
-### Git
+#### Git
 If you don't have git installed, run:
 ```shell
 sudo apt-get install git-core
@@ -70,10 +71,10 @@ Clone fiduswriter repository
 ```shell
 git clone https://github.com/fiduswriter/fiduswriter.git
 ```
-### Configuring django for fiduswriter
+#### Configuring django for fiduswriter
 Move to fiduswriter directory that was created when you cloned the repository. Remaning steps should be run from fiduswriter directory.
 
-#### Email setup
+##### Email setup
 You might want to create a dummy gmail address for yourself and use that email id and password for configuring SMTP that is provided by Gmail. In fiduswriter directory, you will find a file with name _configuration.py_. Look for the code where you find following SERVER_INFO, ADMINS, EMAIL_ blocks and make them look like the following code. Replace the your_dummy_email@gmail.com to the dummy email id your created before.
 ```python
 SERVER_INFO = {
@@ -101,7 +102,7 @@ For Google to authorize a third party server to access your account via SMTP now
 
 To turn it on, visit this page https://www.google.com/settings/security/lesssecureapps (you should login to your dummy gmail account you created in previous steps).
 
-### Python package dependencies for fiduswriter
+#### Python package dependencies for fiduswriter
 Run the below command from inside fiduswriter directory
 ```shell
 pip install -r requirements.txt
