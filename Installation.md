@@ -40,7 +40,7 @@ Try connecting to postgres database from command line. Replace the _username_ in
 ```shell
 psql -h localhost -d oscoss -U username
 ```
-You can quit from the database by pressing
+You can quit from the database by writing
 ```shell
 \q
 ```
