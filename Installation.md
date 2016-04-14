@@ -4,7 +4,7 @@ For Ubuntu 14.04 LTS
 ```shell
 sudo apt-get update && sudo apt-get upgrade
 ```
-#### Installing and configuring databaseI
+#### Installing and configuring database
 Instructions for setting up postgresql as database:
 ```shell
 sudo apt-get install python-dev libpq-dev postgresql
