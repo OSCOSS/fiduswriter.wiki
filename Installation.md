@@ -103,6 +103,21 @@ For Google to authorize a third party server to access your account via SMTP now
 
 To turn it on, visit this page https://www.google.com/settings/security/lesssecureapps (you should login to your dummy gmail account you created in previous steps).
 
+##### Database connection settings
+In the fiduswriter directory, you will find a file with name _configuration.py_. Look for the code block that starts with "DATABASES = {" and replace it with the code block written below:
+```python
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.postgresql_psycopg2',
+        'NAME': 'oscoss',              # The database name
+        'USER': 'username',            # The username that you created in postgresql.
+        'PASSWORD': 'password',        # The password that you used for the above username.
+        'HOST': '127.0.0.1', 
+        'PORT': '',                                           
+        'CONN_MAX_AGE': 15              
+    }
+}
+```
 #### Python package dependencies for fiduswriter
 Run the below command from inside fiduswriter directory
 ```shell
