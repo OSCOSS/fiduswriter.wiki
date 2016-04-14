@@ -119,7 +119,7 @@ DATABASES = {
 }
 ```
 #### Python package dependencies for fiduswriter
-Run the below command from inside fiduswriter directory
+Run the below command from inside fiduswriter directory (ensure that you have virtual environment activated, this is important!)
 ```shell
 pip install -r requirements.txt
 ```
